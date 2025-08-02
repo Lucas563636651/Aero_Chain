@@ -1,0 +1,51 @@
+<label>* Identifiant de la pièce : <input name="part_id" required></label>
+<label>* Événement :
+    <select name="event" required>
+        <option value="" disabled selected>--- Choisir ---</option>
+        <option value="Pièce installée">Pièce installée</option>
+        <option value="Pièce retirée">Pièce retirée</option>
+        <option value="Certification EASA délivrée">Certification EASA délivrée</option>
+        <option value="Contrôle de conformité réglementaire">Contrôle de conformité réglementaire</option>
+        <option value="Essai fonctionnel">Essai fonctionnel</option>
+        <option value="Maintenance préventive">Maintenance préventive</option>
+        <option value="Maintenance corrective">Maintenance corrective</option>
+        <option value="Révision complète">Révision complète</option>
+        <option value="Autre">Autre</option>
+    </select>
+</label>
+<label>* Date de l'évènement : <input name="maintenance_date" type="date" required></label>
+<label>* Technicien : <input name="technician" required></label>
+<label>* Immatriculation de l’appareil : <input name="aircraft_registration" required></label>
+
+<!-- Bouton "Plus d'options" -->
+<button type="button" onclick="toggleAdvancedOptions()" style="margin: 10px 0; background-color:#3399ff; color:white; padding:6px 10px; border:none; border-radius:6px; cursor:pointer;">
+    ✚ Plus d'options
+</button>
+
+<!-- Champs avancés masqués -->
+<div id="advanced-options" style="display: none;">
+    <label>Numéro de série : <input name="serial_number"></label>
+    <label>Référence du bon de travail : <input name="work_order_ref"></label>
+    <label>ID du personnel certifiant : <input name="certifying_staff_id"></label>
+    <label>Compagnie MRO : <input name="mro_company"></label>
+    <label>Lieu (texte) : <input name="location"></label>
+    <label>Code aéroport (OACI) : <input name="location_code"></label>
+    <label>État :
+        <select name="status">
+            <option value="" disabled selected>--- Choisir ---</option>
+            <option value="OK">OK</option>
+            <option value="À surveiller">À surveiller</option>
+            <option value="À remplacer">À remplacer</option>
+        </select>
+    </label>
+    <label>Anomalie détectée ?
+        <select name="anomaly_detected">
+            <option value="" disabled selected>--- Choisir ---</option>
+            <option value="false">Non</option>
+            <option value="true">Oui</option>
+        </select>
+    </label>
+    <label>Lien vers document : <input name="document_link"></label>
+</div>
+
+<button type="submit">Ajouter les données à la Blockchain</button>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Blockchain Aéronautique</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        h1 {
+            background: #003366;
+            color: white;
+            padding: 15px;
+            margin: 0 -20px 20px -20px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-section {
+            display: flex;
+            flex-direction: row;  /* disposition horizontale */
+            gap: 20px;
+        }
+        .col-add-aircraft {
+            width: 48%;
+            box-sizing: border-box;
+        }
+        .col-history-aircraft {
+            width: 52%;
+            box-sizing: border-box;
+        }
+        .col-add-part {
+            width: 48%;
+            box-sizing: border-box;
+        }
+        .col-history-part {
+            width: 52%;
+            box-sizing: border-box;
+        }
+        .block-section {
+            display: flex;
+            gap: 20px;
+        }
+        .form-box, .history-box, .search-box {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        form label {
+            display: block;
+            margin-top: 10px;
+        }
+        form input, form select {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+        }
+        form button {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .block {
+            border-bottom: 1px solid #ccc;
+            padding: 10px 0;
+        }
+        .block strong {
+            color: #003366;
+        }
+        .message {
+            padding: 10px;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .sub-title {
+            color: #003366;
+            margin-top: 0;
+        }
+        .toggle-header {
+            background-color: #003366;
+            color: white;
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 1.25rem; /* titre plus grand */
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .toggle-header:hover {
+            background-color: #0059b3;
+        }
+        .toggle-arrow {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+        .toggle-content {
+            display: none;
+            margin-bottom: 30px;
+        }
+        .toggle-content.active {
+            display: block;
+        }
+        .rotate {
+            transform: rotate(90deg);
+        }
+        .sub-toggle {
+            box-sizing: border-box; /* inclut padding dans largeur */
+            display: flex;
+            flex-direction: column;  /* pour que le header + contenu s'empilent verticalement */
+        }
+        .sub-toggle-header {
+            color: #003366;
+            padding: 16px 20px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.25rem; /* titre plus grand */
+            width: 100%; /* prend toute la largeur disponible */
+            box-sizing: border-box; /* inclut padding dans la largeur */
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            flex-shrink: 0; /* empêche de se compresser */
+        }
+
+        /* Pour le contenu du formulaire */
+        .sub-toggle-header[data-sub="add-aircraft"],
+        .sub-toggle-header[data-sub="add-part"] {
+            background-color: #e6f2ff;  /* bleu clair */
+        }
+
+        /* Pour le contenu de l'historique */
+        .sub-toggle-header[data-sub="history-aircraft"],
+        .sub-toggle-header[data-sub="history-part"] {
+            background-color: #e6f2ff;
+        }
+
+        .sub-toggle-content {
+            display: none;
+            margin: 10px 0 20px 0;
+        }
+        /* Pour le contenu du formulaire */
+        .sub-toggle-content[data-sub="add-aircraft"] .form-box,
+        .sub-toggle-content[data-sub="add-part"] .form-box {
+            background-color: #e6f2ff;  /* bleu clair */
+        }
+
+        /* Pour le contenu de l'historique */
+        .sub-toggle-content[data-sub="history-aircraft"] .history-box,
+        .sub-toggle-content[data-sub="history-aircraft"] .history-box,
+        .sub-toggle-content[data-sub="history-part"] .history-box,
+        .sub-toggle-content[data-sub="history-part"] .history-box {
+            background-color: #e6f4ff;
+        }
+
+        .sub-toggle-content[data-sub="add-aircraft"] input,
+        .sub-toggle-content[data-sub="add-aircraft"] select,
+        .sub-toggle-content[data-sub="add-aircraft"] textarea,
+        .sub-toggle-content[data-sub="add-part"] input,
+        .sub-toggle-content[data-sub="add-part"] select,
+        .sub-toggle-content[data-sub="add-part"] textarea {
+            background-color: #cbe7fe; /* bleu très clair */
+            border: 1px solid #6395bd;
+        }
+
+        .sub-toggle-content[data-sub="add-aircraft"] input::placeholder,
+        .sub-toggle-content[data-sub="add-aircraft"] textarea::placeholder,
+        .sub-toggle-content[data-sub="add-part"] input::placeholder,
+        .sub-toggle-content[data-sub="add-part"] textarea::placeholder {
+            color: #444;
+        }
+
+        .sub-toggle-content.active {
+            display: block;
+        }
+
+        /* Partie recherche */
+        .search-box,
+        .toggle-content[data-section="search"] .history-box {
+            background-color: #e6f2ff; /* même bleu clair */
+        }
+        .search-box input,
+        .search-box select,
+        .search-box textarea {
+            background-color: #cbe7fe; /* bleu très clair */
+            border: 1px solid #6395bd;
+        }
+        /* Fin partie recherche */
+
+
+    </style>
+</head>
+<body>
+<h1>🧊 Blockchain Aéronautique "Flight Chain"</h1>
+
+{% if message %}
+    <div class="message">{{ message }}</div>
+{% endif %}
+
+<div class="container">
+
+
+<!---------------------------------------- Pièces -------------------------------------------------------->
+<div class="toggle-header" data-section="parts">
+    <span>🛠️ Données des pièces</span>
+    <span class="toggle-arrow">▶</span>
+</div>
+<div class="toggle-content" data-section="parts">
+    <div class="form-section">
+        <!-- Colonne : Ajouter une pièce -->
+        <div class="col-add-part">
+            <div class="sub-toggle">
+                <div class="sub-toggle-header" data-sub="add-part">
+                    <span style="color:#3399ff; font-weight:bold;">✚ Ajouter une pièce</span>
+                    <span class="toggle-arrow">▶</span>
+                </div>
+                <div class="sub-toggle-content" data-sub="add-part">
+                    <div class="form-box">
+                        <form method="POST" action="/add_part">
+                            {% include 'form_part.html' %}
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Colonne : Historique des pièces -->
+        <div class="col-history-part">
+            <div class="sub-toggle">
+                <div class="sub-toggle-header" data-sub="history-part">
+                    <span style="color:#3399ff; font-weight:bold;">📜 Historique des opérations</span>
+                    <span class="toggle-arrow">▶</span>
+                </div>
+                <div class="sub-toggle-content" data-sub="history-part">
+                    <div class="history-box">
+                        {% for block in blocks %}
+                            <div class="block">
+                                <strong>Index :</strong> {{ block.index }}<br>
+                                <strong>Date :</strong> {{ block.timestamp }}<br>
+                                <strong>Données :</strong><br>
+                                <ul>
+                                {% for key, value in block.data.items() %}
+                                    <li><strong>{{ key }} :</strong> {{ value }}</li>
+                                {% endfor %}
+                                </ul>
+                                <strong>Hash :</strong> {{ block.hash }}<br>
+                                <strong>Précédent :</strong> {{ block.previous_hash }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!---------------------------------------- Appareils -------------------------------------------------------->
+<div class="toggle-header" data-section="aircrafts">
+    <span>✈️ Données des appareils</span>
+    <span class="toggle-arrow">▶</span>
+</div>
+<div class="toggle-content" data-section="aircrafts">
+    <div class="form-section">
+        <!-- Sous-menu : Ajouter un appareil -->
+        <div class="col-add-aircraft">
+            <div class="sub-toggle">
+                <div class="sub-toggle-header" data-sub="add-aircraft">
+                    <span style="color:#3399ff; font-weight:bold;">✚ Ajouter un appareil</span>
+                    <span class="toggle-arrow">▶</span>
+                </div>
+                <div class="sub-toggle-content" data-sub="add-aircraft">
+                    <div class="form-box">
+                        <form method="POST" action="/add_aircraft">
+                            {% include 'form_aircraft.html' %}
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sous-menu : Historique -->
+        <div class="col-history-aircraft">
+            <div class="sub-toggle">
+                <div class="sub-toggle-header" data-sub="history-aircraft">
+                    <span style="color:#3399ff; font-weight:bold;">📜 Historique des opérations</span>
+                    <span class="toggle-arrow">▶</span>
+                </div>
+                <div class="sub-toggle-content" data-sub="history-aircraft">
+                    <div class="history-box">
+                        {% for block in aircrafts %}
+                            <div class="block">
+                                <strong>Index :</strong> {{ block.index }}<br>
+                                <strong>Date :</strong> {{ block.timestamp }}<br>
+                                <strong>Données :</strong><br>
+                                <ul>
+                                {% for key, value in block.data.items() %}
+                                    <li><strong>{{ key }} :</strong> {{ value }}</li>
+                                {% endfor %}
+                                </ul>
+                                <strong>Hash :</strong> {{ block.hash }}<br>
+                                <strong>Précédent :</strong> {{ block.previous_hash }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!---------------------------------------- Recherche -------------------------------------------------------->
+
+    <div class="toggle-header" data-section="search">
+        <span>🔍 Recherche</span>
+        <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="toggle-content" data-section="search">
+<div class="form-section">
+    <!-- Formulaire de recherche -->
+    <div class="search-box">
+        <h2 class="sub-title">🔎 Rechercher dans la blockchain</h2>
+        <form method="GET" action="/search">
+            <label>Recherche par date : <input type="date" name="maintenance_date"></label>
+            <label>Recherche par technicien : <input type="text" name="technician"></label>
+            <label>Recherche par identifiant de pièce : <input type="text" name="part_id"></label>
+            <label>Recherche par immatriculation de l'appareil : <input type="text" name="aircraft_registration"></label>
+            <label>Recherche par nom de la compagnie : <input type="text" name="operator"></label>
+            <button type="submit">Rechercher</button>
+        </form>
+    </div>
+    <!-- Résultats de recherche -->
+    {% if search_results_parts or search_results_aircrafts %}
+    <div class="history-box">
+        <h2 class="sub-title">📜 Blocks correspondants</h2>
+
+        {% if search_results_parts %}
+            <h3 style="color:#003366;">🛠️ Résultats - Pièces</h3>
+            {% for block in search_results_parts %}
+                <div class="block">
+                    <strong>Index :</strong> {{ block.index }}<br>
+                    <strong>Date :</strong> {{ block.timestamp }}<br>
+                    <strong>Données :</strong><br>
+                    <ul>
+                    {% for key, value in block.data.items() %}
+                        <li><strong>{{ key }} :</strong> {{ value }}</li>
+                    {% endfor %}
+                    </ul>
+                    <strong>Hash :</strong> {{ block.hash }}<br>
+                    <strong>Précédent :</strong> {{ block.previous_hash }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if search_results_aircrafts %}
+            <h3 style="color:#003366; margin-top: 30px;">✈️ Résultats - Appareils</h3>
+            {% for block in search_results_aircrafts %}
+                <div class="block">
+                    <strong>Index :</strong> {{ block.index }}<br>
+                    <strong>Date :</strong> {{ block.timestamp }}<br>
+                    <strong>Données :</strong><br>
+                    <ul>
+                    {% for key, value in block.data.items() %}
+                        <li><strong>{{ key }} :</strong> {{ value }}</li>
+                    {% endfor %}
+                    </ul>
+                    <strong>Hash :</strong> {{ block.hash }}<br>
+                    <strong>Précédent :</strong> {{ block.previous_hash }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+
+<script>
+    document.querySelectorAll(".toggle-header").forEach(header => {
+        header.addEventListener("click", () => {
+            const section = header.getAttribute("data-section");
+            const content = document.querySelector(`.toggle-content[data-section="${section}"]`);
+            const arrow = header.querySelector(".toggle-arrow");
+            content.classList.toggle("active");
+            arrow.classList.toggle("rotate");
+
+            // Sauvegarder l'état
+            localStorage.setItem(`section_${section}`, content.classList.contains("active") ? "open" : "closed");
+        });
+    });
+
+    // Restaurer l'état
+    window.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".toggle-header").forEach(header => {
+            const section = header.getAttribute("data-section");
+            const state = localStorage.getItem(`section_${section}`);
+            if (state === "open") {
+                const content = document.querySelector(`.toggle-content[data-section="${section}"]`);
+                const arrow = header.querySelector(".toggle-arrow");
+                content.classList.add("active");
+                arrow.classList.add("rotate");
+            }
+        });
+    });
+</script>
+<script>
+    // Sous-menus (à l'intérieur des toggle-content)
+    document.querySelectorAll(".sub-toggle-header").forEach(subHeader => {
+        subHeader.addEventListener("click", () => {
+            const sub = subHeader.getAttribute("data-sub");
+            const content = document.querySelector(`.sub-toggle-content[data-sub="${sub}"]`);
+            const arrow = subHeader.querySelector(".toggle-arrow");
+            content.classList.toggle("active");
+            arrow.classList.toggle("rotate");
+
+            // Sauvegarder l'état
+            localStorage.setItem(`sub_section_${sub}`, content.classList.contains("active") ? "open" : "closed");
+        });
+    });
+
+    // Restaurer l'état des sous-sections
+    window.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".sub-toggle-header").forEach(subHeader => {
+            const sub = subHeader.getAttribute("data-sub");
+            const state = localStorage.getItem(`sub_section_${sub}`);
+            if (state === "open") {
+                const content = document.querySelector(`.sub-toggle-content[data-sub="${sub}"]`);
+                const arrow = subHeader.querySelector(".toggle-arrow");
+                content.classList.add("active");
+                arrow.classList.add("rotate");
+            }
+        });
+    });
+</script>
+<script>
+function toggleAdvancedOptions() {
+    const options = document.getElementById("advanced-options");
+    options.style.display = (options.style.display === "none") ? "block" : "none";
+}
+function toggleAdvancedOptions() {
+    const options = document.getElementById("advanced-options2");
+    options.style.display = (options.style.display === "none") ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

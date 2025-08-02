@@ -1,0 +1,29 @@
+<label>* Type de l’appareil : <input name="aircraft_type" required></label>
+<label>* Immatriculation : <input name="aircraft_registration" required></label>
+<label>* Nom de la compagnie : <input name="operator" required></label>
+<label>* Événement :
+    <select name="event_aircraft" required>
+        <option value="" disabled selected>--- Choisir ---</option>
+        <option value="Mise en service">Mise en service</option>
+        <option value="Vol d'essai">Vol d'essai</option>
+        <option value="Vol commercial">Vol commercial</option>
+        <option value="Retrait de la flotte">Contrôle de conformité réglementaire</option>
+        <option value="Autre">Autre</option>
+    </select>
+</label>
+<label>* Date de l'évènement : <input name="event_aircraft_date" type="date" required></label>
+
+<!-- Bouton "Plus d'options" -->
+<button type="button" onclick="toggleAdvancedOptions()" style="margin: 10px 0; background-color:#3399ff; color:white; padding:6px 10px; border:none; border-radius:6px; cursor:pointer;">
+    ✚ Plus d'options
+</button>
+
+<!-- Champs avancés masqués -->
+<div id="advanced-options2" style="display: none;">
+    <label>Pilote : <input name="pilot"></label>
+    <label>Aéroport de départ : <input name="airport_departure"></label>
+    <label>Aéroport d'arrivée : <input name="airport_arrival"></label>
+    <label>Commentaires : <input name="notes"></label>
+</div>
+
+<button type="submit">Ajouter les données à la Blockchain</button>
