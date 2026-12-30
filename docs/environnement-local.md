@@ -2,6 +2,13 @@
 
 L'application Flask sur l'ordinateur, avec des données inventées et des captures avant/après. Elle n'a ni base de données ni connexion : tout est en mémoire. **Rien ne peut joindre la production** : l'application n'écoute que sur l'ordinateur et ses connexions sortantes sont refusées.
 
+## Ce qui est coupé, et ce qui ne l'est pas
+
+- Le serveur Flask : toute connexion vers une autre machine est refusée (`local/lancer.py`).
+- La page dans le navigateur : elle ne peut appeler que l'ordinateur (en-tête `Content-Security-Policy`).
+
+Reste possible : cliquer sur un lien vers un vrai site, ou lancer l'application **sans passer par ces commandes** (`python main_script.py`…), car aucune de ces protections ne joue alors.
+
 ## À installer (une fois)
 
 - **Python 3.10** ou plus récent, **Node.js 22** ou plus récent (pour les captures), et **Git**.
