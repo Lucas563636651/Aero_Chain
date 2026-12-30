@@ -1,0 +1,15 @@
+{
+  "name": "aero-chain-local",
+  "private": true,
+  "type": "module",
+  "description": "Environnement de test local : voir docs/environnement-local.md",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "installer": "node local.mjs installer",
+    "demarrer": "node local.mjs demarrer",
+    "repartir": "node local.mjs repartir",
+    "arreter": "node local.mjs arreter",
+    "captures": "node local.mjs captures"
+  },
+  "devDependencies": { "pixelmatch": "8.0.0", "playwright": "1.63.0", "pngjs": "7.0.0" }
+}

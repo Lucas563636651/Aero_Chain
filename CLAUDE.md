@@ -1,5 +1,11 @@
 # Consignes pour Claude Code
 
+## Tester chaque changement
+
+- **Tout changement est éprouvé dans l'environnement local** (`local/`, voir `docs/environnement-local.md`) avant la pull request. Jamais d'essai sur la production.
+- **Tout changement visible est montré à l'utilisateur avec ses captures avant/après** : `npm --prefix local run captures`. Une commande en échec ne vaut pas preuve.
+- Un nouvel écran s'ajoute à `local/ecrans.mjs`, une nouvelle sorte de donnée à `local/donnees.json`, toujours inventée.
+
 ## Pull requests : format commun à tous mes projets
 
 Sauf consigne contraire explicite, toute pull request suit ce format, dans cet ordre (modèle : `.github/pull_request_template.md`).

@@ -1,0 +1,74 @@
+{
+  "add_part": [
+    {
+      "part_id": "P003",
+      "event": "Pièce installée",
+      "maintenance_date": "2026-02-11",
+      "technician": "Inès Exemple",
+      "aircraft_registration": "F-TEST1",
+      "serial_number": "SN-0003",
+      "work_order_ref": "WO-103",
+      "certifying_staff_id": "CS-103",
+      "mro_company": "Atelier Exemple",
+      "location": "Hangar d’essai",
+      "location_code": "LFXX",
+      "status": "OK",
+      "anomaly_detected": "false",
+      "document_link": "https://example.test/doc003"
+    },
+    {
+      "part_id": "P004",
+      "event": "Autre",
+      "maintenance_date": "2026-03-02",
+      "technician": "Paul Essai",
+      "aircraft_registration": "F-TEST1"
+    },
+    {
+      "part_id": "P-99999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "event": "Maintenance corrective",
+      "maintenance_date": "2026-04-20",
+      "technician": "Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde.",
+      "aircraft_registration": "F-TEST2",
+      "mro_company": "",
+      "location": "Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde.",
+      "status": "À remplacer",
+      "anomaly_detected": "true",
+      "document_link": "https://example.test/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/chemin/"
+    },
+    {
+      "part_id": "<b>P005</b>",
+      "event": "Essai fonctionnel",
+      "maintenance_date": "2026-05-05",
+      "technician": "O'Brien & \"Fils\"",
+      "aircraft_registration": "F-TEST2"
+    }
+  ],
+  "add_aircraft": [
+    {
+      "aircraft_type": "Avion d’essai A1",
+      "aircraft_registration": "F-TEST1",
+      "operator": "Compagnie Exemple",
+      "event_aircraft": "Mise en service",
+      "event_aircraft_date": "2026-01-15",
+      "pilot": "Alex Exemple",
+      "airport_departure": "LFXX",
+      "airport_arrival": "LFYY",
+      "notes": "Premier vol d’essai"
+    },
+    {
+      "aircraft_type": "Avion d’essai A2",
+      "aircraft_registration": "F-TEST2",
+      "operator": "Compagnie Exemple",
+      "event_aircraft": "Vol commercial",
+      "event_aircraft_date": "2026-02-11"
+    },
+    {
+      "aircraft_type": "Avion au nom très long Avion au nom très long Avion au nom très long Avion au nom très long Avion au nom très long Avion au nom très long ",
+      "aircraft_registration": "F-TEST3",
+      "operator": "Z",
+      "event_aircraft": "Autre",
+      "event_aircraft_date": "2026-06-30",
+      "notes": "Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde. Texte volontairement très long pour vérifier que rien ne déborde."
+    }
+  ]
+}
